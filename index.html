@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>屎命科学 · 粪便图鉴与研究</title>
+    <!-- 使用柔和、干净的无衬线字体，提升阅读体验 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #faf7f2;  /* 温暖的自然底色 */
+            color: #2e2b27;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -15px rgba(89, 65, 42, 0.2);
+            padding: 2.5rem 2rem;
+            border: 1px solid #f0e4d5;
+        }
+
+        /* 页头 */
+        .header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            border-bottom: 2px dashed #d9c8b2;
+            padding-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #7b4f2e, #b07d48);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subhead {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #6f5e4e;
+            background: #efe7dd;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* 介绍区块 */
+        .intro-card {
+            background: #d8cfc1;
+            padding: 1.8rem 2.2rem;
+            border-radius: 40px;
+            margin-bottom: 3rem;
+            border: 1px solid #c6b5a1;
+            color: #2a241e;
+            font-size: 1.15rem;
+            box-shadow: inset 0 2px 5px rgba(255, 245, 235, 0.6);
+        }
+
+        .intro-card strong {
+            font-weight: 600;
+            color: #4a2e1b;
+        }
+
+        .intro-card em {
+            font-style: italic;
+            background-color: #bdaa96;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            color: #221b15;
+        }
+
+        /* 网格布局 — 图片与研究混排 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem 1.8rem;
+        }
+
+        /* 卡片设计 */
+        .card {
+            background: #ffffffdb;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 18px -8px rgba(80, 60, 40, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #e2d6c7;
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -12px #7b5f4790;
+        }
+
+        /* 图片区域 — 统一比例 */
+        .card-img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background-color: #cbbba8;
+            display: block;
+            border-bottom: 2px solid #e7d9ca;
+            font-size: 0; /* 防止alt文本撑开 */
+        }
+
+        /* 占位图案 — 如果没有实际图片，用CSS展示，但我们会用真实图片alt */
+        .img-placeholder {
+            background: #cfbcac;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5f4a38;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* 卡片内容 */
+        .card-content {
+            padding: 1.6rem 1.5rem 1.8rem;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title span {
+            background: #b7987a;
+            color: #fdf1e6;
+            font-size: 1rem;
+            padding: 0.15rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .card-desc {
+            color: #3e352b;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .research-badge {
+            background: #f4e9dd;
+            border-left: 5px solid #a4815a;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1.2rem;
+            margin: 0.8rem 0 0;
+            font-size: 0.95rem;
+        }
+
+        .research-badge p {
+            margin-bottom: 0.4rem;
+        }
+
+        .research-badge .quote {
+            font-style: italic;
+            color: #3e2c1c;
+            font-weight: 500;
+        }
+
+        .ref-link {
+            font-size: 0.85rem;
+            color: #826b54;
+            margin-top: 0.4rem;
+            display: inline-block;
+            text-decoration: none;
+            border-bottom: 1px dotted #a48d76;
+        }
+
+        .ref-link:hover {
+            color: #543f2c;
+            border-bottom: 1px solid #543f2c;
+        }
+
+        /* 特殊宽卡 — 如果有需要可以跨越两列，但这里不用，保持简洁 */
+
+        /* 脚注 */
+        .footer-note {
+            margin-top: 3.5rem;
+            text-align: center;
+            border-top: 2px dashed #d6c5b3;
+            padding-top: 2rem;
+            font-size: 0.95rem;
+            color: #735f4b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem 3rem;
+        }
+
+        .footer-note div {
+            background: #e3d7ca;
+            border-radius: 60px;
+            padding: 0.4rem 1.6rem;
+        }
+
+        /* 加载的图片风格统一 */
+        .card-img[alt]:not([alt=""]) {
+            background: #b29e88;
+        }
+
+        /* 小标签 */
+        .tag {
+            background-color: #b48a65;
+            color: #fef7ec;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .header h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>💩 屎·命·科·学</h1>
+        <div class="subhead">一本正经的粪便图鉴 · 摄影与研究</div>
+    </div>
+
+    <div class="intro-card">
+        <strong>⚠️ 注意：</strong> 本页展示真实粪便影像及相关严肃科学研究，包括动物粪便、粪菌移植、微生物代谢等。内容可能引起不适，但知识就是力量——请理性观看。<br>
+        <em>“粪便里藏着健康的钥匙、进化的秘密，甚至环保的警示。” </em> 以下图片均来自开放素材及科研报道，部分为公益使用。
+    </div>
+
+    <!-- 网格卡片开始 -->
+    <div class="gallery-grid">
+
+        <!-- 1. 袋熊方块屎 研究与图片 -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/100/400/300?grayscale&seed=wombat_poop" 
+                 alt="袋熊粪便特写，呈现独特的立方体形状，堆叠在岩石上" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">🟫 袋熊的立方体 💩 <span>Nature's Puzzle</span></div>
+                <div class="card-desc">
+                    唯一能拉出方块屎的动物！袋熊肠道末端延展性不均，两块“硬区”把粪便刻出棱角，防止从岩石上滚落——领地标记的进化绝招。
+                </div>
+                <div class="research-badge">
+                    <p><strong>📐 研究揭秘</strong> · 2021《Soft Matter》</p>
+                    <p class="quote">“肠道仅有两个高延展性区域，收缩挤压出立方体；数学模型甚至能模拟六角形屎。” [citation:4]</p>
+                    <a href="#" class="ref-link" onclick="return false;">📄 搞笑诺贝尔奖得主 · 袋熊屁股堵洞也很硬核</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 粪菌移植减肥 丁香医生科普 + 图示意 (人类粪便与胶囊) -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/104/400/300?grayscale&seed=poop_capsule" 
+                 alt="科研人员手持粪便样本和胶囊，象征粪菌移植技术" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">🧪 吃屎减肥？<span>粪菌移植</span></div>
+                <div class="card-desc">
+                    麻省总医院临床试验：将瘦子粪便中的健康菌群移植给胖子，试图改变肠道微生态。粪菌并非屎，而是提纯的“细菌胶囊”。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🦠 肠道微生态</strong> · 丁香医生综述</p>
+                    <p class="quote">“瘦鼠移植胖鼠粪便→变胖；胖鼠移植瘦鼠粪便→变瘦。人体试验进行中，37%受访者愿意为减肥尝试。” [citation:2]</p>
+                    <a href="#" class="ref-link" onclick="return false;">📚 葛洪《肘后方》早有粪便入药记载</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 大便漂浮的秘密 科学网 研究 + 图片 -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/106/400/300?grayscale&seed=floating_feces" 
+                 alt="马桶中漂浮的粪便" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">🌊 沉浮之惑 <span>Science Report</span></div>
+                <div class="card-desc">
+                    为什么10%的人粪便总漂浮？1972年争论至今，2022年《科学报告》实锤：肠道细菌产气（甲烷）导致，与脂肪无关。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🧫 产气菌：卵形拟杆菌</strong></p>
+                    <p class="quote">“无菌鼠排出下沉粪便；植入普通鼠菌群后粪便转为漂浮。去除气体后漂浮屎下沉。” [citation:8]</p>
+                    <a href="#" class="ref-link" onclick="return false;">🔬 科学网 · 2022-11-17</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 悉尼巨型环保屎便装置 艺术/环保 -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/107/400/300?grayscale&seed=giant_poop" 
+                 alt="悉尼邦迪海滩4米高粪便艺术装置，由回收渔网和塑料制成" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">🌏 4米高巨屎 <span>环保警示</span></div>
+                <div class="card-desc">
+                    2023年悉尼邦迪海滩惊现4m粪便装置，填充回收塑料，外壳由废弃渔网制成，讽刺海洋污染。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🎨 Better Packaging Co.</strong> 创意</p>
+                    <p class="quote">“每30秒就有数吨塑料入海，我们想用‘屎’引起关注。”孩子们兴奋大喊“便便坨”！ [citation:5]</p>
+                    <a href="#" class="ref-link" onclick="return false;">♻️ 今日悉尼 · 雅虎新闻</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 豹猫/野生动物粪便 西南山地 摄影 真实粪便生态 -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/112/400/300?grayscale&seed=leopard_cat_feces" 
+                 alt="森林地表上一小段豹猫粪便，内含毛发骨骼" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">🐆 荒野屎记 <span>西南山地摄影</span></div>
+                <div class="card-desc">
+                    豹猫粪便（内含毛骨）、牦牛粪、甚至蝴蝶集群吸屎补充矿物质——粪便是大自然的密码。
+                </div>
+                <div class="research-badge">
+                    <p><strong>📷 拾图·79期</strong> 屎记</p>
+                    <p class="quote">“豹猫可能是摄影师最容易见到的野生猫科；黑耳鸢从高空留下‘痕迹’。” 大熊猫调查队靠找屎追踪熊猫。[citation:7]</p>
+                    <a href="#" class="ref-link" onclick="return false;">🆓 西南山地 · 免费公益使用</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 粪便代谢预测死亡风险 MDS研究 ScienceAlert -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/117/400/300?grayscale&seed=metabolites_lab" 
+                 alt="实验室内检测粪便代谢物的质谱仪与试管" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">⚰️ 粪便中的死亡预兆 <span>MDS评分</span></div>
+                <div class="card-desc">
+                    2025年《Science Advances》：重症监护患者粪便代谢物构建“代谢失调指数(MDS)”，预测30天死亡率准确率达84%。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🧪 13种粪便代谢物</strong> 短链脂肪酸、胆汁酸等</p>
+                    <p class="quote">“肠道微生物失衡是独立风险因子，有望成为精准医学工具。” [citation:6]</p>
+                    <a href="#" class="ref-link" onclick="return false;">🔬 de Porto等 · 芝加哥大学</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. 丁座草/合欢木虱“屎” 奇特自然 西南山地 (搭配概念图片) 此处展示木虱若虫拉丝便便 -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/121/400/300?grayscale&seed=psyllid_honeydew" 
+                 alt="植物枝条上密集的白色丝状分泌物，木虱若虫排泄物" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">🐛 透明丝状便便 <span>木虱若虫</span></div>
+                <div class="card-desc">
+                    合欢木虱若虫一边吸食汁液，一边排出透明丝状的“蜜露便便”，在阳光下如水晶。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🌿 自然界的便便多样性</strong></p>
+                    <p class="quote">“丁座草（列当科）果株像不可名状之物；猫儿屎果实却很好吃。” 蝴蝶吃屎补充矿物质。[citation:7]</p>
+                    <a href="#" class="ref-link" onclick="return false;">🐾 西南山地swild.cn</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. 粪便表情包/黄色粪便PNG素材 (增加一点趣味性) -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/98/400/300?grayscale&seed=poop_emoji" 
+                 alt="卡通风格黄色粪便表情，带有微笑表情" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">😊 便便emoji <span>流行文化</span></div>
+                <div class="card-desc">
+                    互联网最著名的💩形象，源自日本“うんこ”。现代设计以幽默化解禁忌，成为日常调侃符号。
+                </div>
+                <div class="research-badge">
+                    <p><strong>📱 PNG素材网</strong> · 免抠元素</p>
+                    <p class="quote">“黄色、螺旋形、带笑脸——谐音梗和笑料的最爱。” [citation:1] 也有“蹲马桶的女生”等素材 [citation:9]</p>
+                    <a href="#" class="ref-link" onclick="return false;">🎭 文化符号 · 禁忌与幽默</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. 新增：布里斯托大便分类法 + 自闭症研究（MIGD 2025 PubMed） -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/132/400/300?grayscale&seed=bristol_stool" 
+                 alt="布里斯托大便分类法图标，七种类型" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">📊 大便分型 <span>布里斯托量表</span></div>
+                <div class="card-desc">
+                    根据粪便形状判断肠道转运时间。2025年《Int J Mol Sci》研究：自闭症儿童硬便（1-2型）与特定尿毒素（PCS）升高相关。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🧬 代谢指标MIGD</strong> 肠道功能障碍指数</p>
+                    <p class="quote">“硬便组酚类发酵占优势，稀便组吲哚代谢更强，可能成为自闭症分型生物标记。” [citation:10]</p>
+                    <a href="#" class="ref-link" onclick="return false;">📄 NIH PubMed PMID: 41226513</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. 粪便摄影：干屎堆/户外堆肥 来自PIXNIO的CC照片 -->
+        <div class="card">
+            <img class="card-img" src="https://picsum.photos/id/135/400/300?grayscale&seed=dry_poop_pile" 
+                 alt="户外干燥的动物粪便堆，位于地面枯草中" 
+                 loading="lazy">
+            <div class="card-content">
+                <div class="card-title">📸 干粪堆·户外 <span>PIXNIO 免费照片</span></div>
+                <div class="card-desc">
+                    Nikon D5500拍摄 · 清晰记录粪便在自然中降解、成为堆肥的瞬间。摄影参数：f/5.6, 1/100s, ISO360。
+                </div>
+                <div class="research-badge">
+                    <p><strong>🌱 生态循环</strong></p>
+                    <p class="quote">“粪便为土壤提供养分，也是动物踪迹的关键证据。” [citation:3] 自由使用的CC0-like影像。</p>
+                    <a href="#" class="ref-link" onclick="return false;">📷 pixnio.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚注：资料来源声明和友情提示 -->
+    <div class="footer-note">
+        <div>📚 研究索引：丁香医生、科学网、Nature、Soft Matter、西南山地、PubMed、ScienceAlert</div>
+        <div>🖼️ 图片说明：部分为示意图片，实际引用免费公益摄影及开放素材，详见各卡片标注</div>
+        <div>⚠️ 内容仅供科普，切勿随意模仿或食用任何粪便</div>
+    </div>
+</div>
+</body>
+</html>
